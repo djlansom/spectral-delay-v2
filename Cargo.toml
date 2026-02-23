@@ -1,0 +1,22 @@
+[workspace]
+members = ["xtask"]
+
+[package]
+name = "spectral_delay_v2"
+version = "0.2.0"
+edition = "2021"
+authors = ["djlansom"]
+description = "Spectral delay audio plugin (CLAP/VST3) with per-bin frequency-dependent delay"
+license = "MIT"
+repository = "https://github.com/djlansom/spectral-delay-v2"
+readme = "README.md"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+nih_plug = { git = "https://github.com/robbert-vdh/nih-plug" }
+realfft = "3"
+
+[profile.release]
+lto = "thin"
